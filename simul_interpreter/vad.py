@@ -3,6 +3,14 @@ import asyncio
 from typing import AsyncIterator
 from .events import AudioChunk, Segment
 
+def frame_rms(pcm: bytes) -> float:
+    """计算 int16 音频帧的 RMS，用于滤除底噪（幻听的主要来源）。"""
+    import numpy as np
+    x = np.frombuffer(pcm, dtype=np.int16)
+    if x.size == 0:
+        return 0.0
+    return float(np.sqrt(np.mean(x.astype(np.float64) ** 2)))
+
 async def segment_audio(
     chunks: AsyncIterator[AudioChunk], vad_cfg, asr, rate: int
 ) -> AsyncIterator[Segment]:
@@ -42,6 +50,8 @@ async def segment_audio(
                 is_speech = detector.is_speech(frame, rate)
             except Exception:
                 is_speech = True
+            if frame_rms(frame) < vad_cfg.energy_threshold:
+                is_speech = False
             if is_speech:
                 if not in_speech:
                     in_speech = True

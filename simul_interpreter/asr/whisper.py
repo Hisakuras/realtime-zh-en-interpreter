@@ -59,7 +59,14 @@ class FasterWhisperASR(ASRProvider):
         audio = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
         def run():
             segments, _info = self.model.transcribe(
-                audio, language=self.cfg.language, beam_size=self.cfg.beam_size, vad_filter=False
+                audio,
+                language=self.cfg.language,
+                beam_size=self.cfg.beam_size,
+                vad_filter=False,
+                condition_on_previous_text=self.cfg.condition_on_previous_text,
+                no_speech_threshold=self.cfg.no_speech_threshold,
+                log_prob_threshold=self.cfg.log_prob_threshold,
+                compression_ratio_threshold=self.cfg.compression_ratio_threshold,
             )
             return "".join(s.text for s in segments).strip()
         try:

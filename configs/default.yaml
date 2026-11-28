@@ -11,12 +11,17 @@ asr:
   compute_type: int8
   language: zh
   beam_size: 5
+  condition_on_previous_text: false
+  no_speech_threshold: 0.6
+  log_prob_threshold: -1.0
+  compression_ratio_threshold: 2.4
 vad:
   enabled: true
-  aggressiveness: 2
+  aggressiveness: 3
   frame_ms: 10
   min_silence_ms: 350
-  min_speech_ms: 240
+  min_speech_ms: 400
+  energy_threshold: 200
   max_speech_ms: 8000
   partial_interval_ms: 700
 translator:

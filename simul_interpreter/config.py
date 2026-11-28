@@ -15,13 +15,20 @@ class ASRConfig(BaseModel):
     compute_type: str = "float16"
     language: str = "zh"
     beam_size: int = 5
+    # 关掉上文依赖：静音/噪声段不会沿用它词，避免「字幕by索兰娅」类循环幻听
+    condition_on_previous_text: bool = False
+    no_speech_threshold: float = 0.6
+    log_prob_threshold: float = -1.0
+    compression_ratio_threshold: float = 2.4
 
 class VADConfig(BaseModel):
     enabled: bool = True
-    aggressiveness: int = 2
+    aggressiveness: int = 3
     frame_ms: int = 10
     min_silence_ms: int = 350
-    min_speech_ms: int = 240
+    min_speech_ms: int = 400
+    # 能量门限（int16 RMS）：低于此值视为底噪，不进入 ASR
+    energy_threshold: int = 200
     max_speech_ms: int = 8000
     partial_interval_ms: int = 700
 

@@ -50,5 +50,6 @@ CLI 参数 > 环境变量 > `.env` > `configs/<profile>.yaml` > 默认值。
 - 已验证：文件模式端到端（中文 ASR → DeepSeek 翻译 → SAPI 英文语音 → JSONL/WAV）、HTTP `/health`、`/overlay`、`/stream`（SSE 心跳）、单元测试 3/3。
 - 已验证：GPU/int8 推理——`nvidia-cublas-cu12==12.9.2.10` + `nvidia-cudnn-cu12==9.28.1.4` 从本地 wheel 安装成功；`SI_ASR__DEVICE=cuda SI_ASR__COMPUTE_TYPE=int8` 文件模式端到端跑通，无「切换 CPU/int8」回退；5.5s 样例 ASR 耗时 0.69s。
 - 已验证：OBS 字幕推送链路——修复 `bus.subscribe` 回调订阅错误，脚本模拟浏览器源连接 `/stream`，中文/英文字幕事件均正常推送。
-- 已验证：真实麦克风同传——`--mode mic` 录音 35.9s，识别 9 段并逐段英译（例：「喂喂喂能听到吗」→「Hello, hello, can you hear me?」），TTS 输出 `speech.wav`；静音段偶发「字幕by索兰娅」幻听，可通过提高 VAD 阈值过滤。
+- 已验证：真实麦克风同传——`--mode mic` 录音 35.9s，识别 9 段并逐段英译（例：「喂喂喂能听到吗」→「Hello, hello, can you hear me?」），TTS 输出 `speech.wav`。
+- 幻听治理：`condition_on_previous_text=false` 切断上文依赖；VAD  aggressiveness 3 + `min_speech_ms=400` + `energy_threshold=200`（int16 RMS）滤掉底噪；Whisper 另设 `no_speech_threshold` / `log_prob_threshold` / `compression_ratio_threshold`。若麦克风很安静导致漏字，可调低 `vad.energy_threshold`。
 
