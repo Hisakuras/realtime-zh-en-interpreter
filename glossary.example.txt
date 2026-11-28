@@ -1,0 +1,5 @@
+# 每行一条：中文=English
+# 只注入与当前中文片段命中的条目
+打磨院=Damoyuan
+语音识别=speech recognition
+直播=livestream

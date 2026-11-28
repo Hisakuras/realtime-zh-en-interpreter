@@ -1,0 +1,8 @@
+# 云端高性能预留：翻译走 OpenAI 兼容网关，TTS 走 OpenAI
+translator:
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+tts:
+  provider: openai
+  openai_model: gpt-4o-mini-tts
+  openai_voice: alloy

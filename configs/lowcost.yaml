@@ -1,0 +1,11 @@
+# CPU 低配模式：ASR CPU int8，翻译用兼容 API，TTS 关闭
+asr:
+  device: cpu
+  compute_type: int8
+  model: small
+translator:
+  model: deepseek-chat
+tts:
+  enabled: false
+output:
+  window: false

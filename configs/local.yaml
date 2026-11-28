@@ -1,0 +1,13 @@
+# 本地优先：ASR 走 GPU（回退 CPU int8），LLM 走 DeepSeek，TTS 走 edge-tts
+asr:
+  device: cuda
+  compute_type: int8
+translator:
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+tts:
+  provider: sapi
+  voice: Microsoft Zira Desktop
+output:
+  sse: true
+  recorder: true

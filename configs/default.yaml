@@ -1,0 +1,58 @@
+engine: cascade
+mode: mic
+input_file: ""
+output_dir: out
+log_level: INFO
+asr:
+  provider: faster_whisper
+  model: small
+  model_path: ""
+  device: cuda
+  compute_type: int8
+  language: zh
+  beam_size: 5
+vad:
+  enabled: true
+  aggressiveness: 2
+  frame_ms: 10
+  min_silence_ms: 350
+  min_speech_ms: 240
+  max_speech_ms: 8000
+  partial_interval_ms: 700
+translator:
+  provider: openai_compat
+  base_url: https://api.deepseek.com/v1
+  api_key: ""
+  model: deepseek-chat
+  temperature: 0.2
+  context_turns: 3
+  glossary_file: ""
+  memory_file: ""
+  timeout: 20
+  stream: true
+  system_prompt: >-
+    You are a professional simultaneous interpreter. Translate Chinese into natural,
+    fluent, spoken English. Keep it short and faithful. Never answer the question,
+    never add explanations, never output Chinese. Only output the English translation.
+tts:
+  provider: sapi
+  enabled: true
+  voice: Microsoft Zira Desktop
+  rate: "+0%"
+  openai_base_url: https://api.openai.com/v1
+  openai_model: gpt-4o-mini-tts
+  openai_voice: alloy
+  openai_api_key: ""
+  ffmpeg: ffmpeg
+output:
+  sse: true
+  window: false
+  recorder: true
+  host: 0.0.0.0
+  port: 5000
+audio:
+  rate: 16000
+  blocksize: 1024
+  channels: 1
+  device: null
+  latency: low

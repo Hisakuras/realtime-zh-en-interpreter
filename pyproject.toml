@@ -1,0 +1,20 @@
+[project]
+name = "simul-interpreter"
+version = "0.2.0"
+description = "Pluggable real-time Chinese→English interpreter for OBS (VAD + local ASR + LLM + streaming TTS)"
+requires-python = ">=3.10"
+dependencies = [
+  "faster-whisper>=1.1", "sounddevice>=0.4", "soundfile>=0.12",
+  "flask>=3.0", "openai>=1.12", "pydantic-settings>=2.0",
+  "python-dotenv>=1.0", "webrtcvad-wheels>=2.0", "pyyaml>=6.0", "edge-tts>=7.0"
+]
+[project.optional-dependencies]
+funasr = ["funasr", "modelscope"]
+local-tts = ["cosyvoice", "edge-tts"]
+[project.scripts]
+simul-interpreter = "simul_interpreter.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["simul_interpreter*"]
