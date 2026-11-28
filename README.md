@@ -1,5 +1,7 @@
 # Simul-Interpreter — 实时中译英直播同传
 
+中文 | [English](README-EN.md)
+
 > 本地语音识别 + LLM 翻译 + 英文语音合成，给 OBS 直播提供**实时双语字幕**。
 > 本项目是 [`Hisakuras/realtime-zh-en-interpreter`](https://github.com/Hisakuras/realtime-zh-en-interpreter) 的插件化重构版；原版单文件 `simul_interpreter_openai.py` 保留在仓库根目录以便对照。
 
