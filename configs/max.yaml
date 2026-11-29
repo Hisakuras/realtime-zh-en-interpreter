@@ -1,0 +1,19 @@
+# 6GB 显卡的实用上限配置：Qwen3-ASR-0.6B + Kokoro-82M
+# Qwen3-TTS-0.6B 在本机 RTF≈3.9，无法实时；Kokoro RTF≈1.0，是目前可实时的最佳英文 TTS。
+asr:
+  provider: qwen3
+  model: Qwen/Qwen3-ASR-0.6B
+  model_path: models/Qwen3-ASR-0.6B
+  device: cuda
+  qwen_dtype: float16
+  qwen_device_map: cuda:0
+  language: Chinese
+tts:
+  provider: kokoro
+  kokoro_model: models/Kokoro-82M
+  kokoro_voice: af_heart
+  # 备选（质量更高但非实时）：provider: qwen3 / qwen_model: models/Qwen3-TTS-12Hz-0.6B-CustomVoice
+  # qwen_dtype 必须用 float32，且 do_sample=False；RTF≈3.9。
+output:
+  sse: true
+  recorder: true

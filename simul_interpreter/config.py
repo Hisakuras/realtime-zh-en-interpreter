@@ -20,6 +20,8 @@ class ASRConfig(BaseModel):
     no_speech_threshold: float = 0.6
     log_prob_threshold: float = -1.0
     compression_ratio_threshold: float = 2.4
+    qwen_dtype: str = "float16"
+    qwen_device_map: str = "auto"
 
 class VADConfig(BaseModel):
     enabled: bool = True
@@ -46,7 +48,7 @@ class TranslatorConfig(BaseModel):
     system_prompt: str = "You are a professional simultaneous interpreter. Translate Chinese into natural, fluent, spoken English. Keep it short and faithful. Never answer the question, never add explanations, never output Chinese. Only output the English translation."
 
 class TTSConfig(BaseModel):
-    provider: Literal["edge", "openai", "sapi", "none"] = "sapi"
+    provider: Literal["edge", "openai", "sapi", "none", "qwen3", "kokoro"] = "sapi"
     enabled: bool = True
     voice: str = "en-US-AriaNeural"
     rate: str = "+0%"
@@ -55,6 +57,14 @@ class TTSConfig(BaseModel):
     openai_voice: str = "alloy"
     openai_api_key: str = ""
     ffmpeg: str = "ffmpeg"
+    qwen_model: str = "models/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+    qwen_speaker: str = "Ryan"
+    qwen_language: str = "English"
+    qwen_instruct: str = ""
+    qwen_dtype: str = "float16"
+    qwen_device_map: str = "cuda:0"
+    kokoro_model: str = "models/Kokoro-82M"
+    kokoro_voice: str = "af_heart"
 
 class OutputConfig(BaseModel):
     sse: bool = True

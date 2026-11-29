@@ -154,6 +154,17 @@ export SI_OUTPUT__PORT=5000
 | `local` | 本机推荐：GPU int8 + DeepSeek + Windows SAPI |
 | `lowcost` | CPU int8、关闭 TTS，适合无显卡/节省 API |
 | `cloud` | OpenAI 兼容网关的翻译/TTS |
+| `max` | 0.6B 高质量档：Qwen3-ASR-0.6B + Kokoro-82M，需 `.venv-max` |
+
+### 0.6B 高质量档（max）
+
+本机 GTX 1660 SUPER 6GB 上的实用上限：`Qwen3-ASR-0.6B`（float16/cuda:0）+ DeepSeek 翻译 + `Kokoro-82M`（`af_heart`）英文 TTS。模型权重放在 `models/`（已 gitignore），运行在独立的 `.venv-max`，不影响稳定档 `.venv`。
+
+```bash
+PYTHONPATH= .venv-max/Scripts/python.exe run.py --profile max   --mode file --input test_zh.wav --output-dir out_max06 --no-sse
+```
+
+实测：5.5s 样例 ASR RTF≈0.39、Kokoro TTS RTF≈1.0，整体接近实时；冷启动约 38s（主要是 ASR 加载）。`Qwen3-TTS-0.6B` 可作备选但本机 float16 会触发 CUDA assert，需 `float32 + do_sample=False`，RTF≈3.9，不适合实时。`test_max_limit.py` 与 `test_translation_quality.py` 分别用于模型上限和翻译质量抽查。
 
 ### 常用配置项
 
@@ -199,7 +210,7 @@ export SI_OUTPUT__PORT=5000
 | `--input` | file 模式的 16kHz 单声道 WAV |
 | `--output-dir` | 输出目录 |
 | `--asr-device` | 覆盖 ASR 设备：`cuda` / `cpu` |
-| `--tts` | 覆盖 TTS：`sapi` / `edge` / `openai` / `none` |
+| `--tts` | 覆盖 TTS：`sapi` / `edge` / `openai` / `kokoro` / `qwen3` / `none` |
 | `--no-sse` | 不启动 HTTP/SSE 服务 |
 | `--doctor` | 环境自检（GPU、输入设备、ffmpeg、配置） |
 | `--list-plugins` | 列出已注册 provider |

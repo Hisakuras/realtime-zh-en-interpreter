@@ -53,3 +53,12 @@ CLI 参数 > 环境变量 > `.env` > `configs/<profile>.yaml` > 默认值。
 - 已验证：真实麦克风同传——`--mode mic` 录音 35.9s，识别 9 段并逐段英译（例：「喂喂喂能听到吗」→「Hello, hello, can you hear me?」），TTS 输出 `speech.wav`。
 - 幻听治理：`condition_on_previous_text=false` 切断上文依赖；VAD  aggressiveness 3 + `min_speech_ms=400` + `energy_threshold=200`（int16 RMS）滤掉底噪；Whisper 另设 `no_speech_threshold` / `log_prob_threshold` / `compression_ratio_threshold`。若麦克风很安静导致漏字，可调低 `vad.energy_threshold`。
 
+## 0.6B 高性能配置（max profile）
+运行：`PYTHONPATH= .venv-max/Scripts/python.exe run.py --profile max --mode file --input test_zh.wav --output-dir out_max06 --no-sse`
+
+- 组件：`Qwen3-ASR-0.6B`（float16 / cuda:0）+ DeepSeek 翻译 + `Kokoro-82M`（`af_heart`）英文 TTS；均在 `.venv-max` 中，不污染稳定 `.venv`。
+- 实测：5.5s 样例 ASR 2.17s / RTF 0.39，识别「达摩院」比 faster-whisper-small 更准；Kokoro RTF≈1.0（接近实时）；冷启动总耗时约 38s，主要是 ASR 加载 20s。
+- 显存：ASR 加载约 1.5GB，ASR+Kokoro 约 3GB；1.7B 模型已被用户删除，不再作为默认。
+- Qwen3-TTS-0.6B 备选：本机 float16 会触发 CUDA assert，必须 `dtype=float32` + `do_sample=False`，RTF≈3.9，无法实时；脚本 `test_max_limit.py` 可复现该上限。
+- `.env` 中原有的 `SI_TTS__PROVIDER=sapi` 已移除，避免覆盖 profile 的 `tts.provider`；默认 profile 仍走 SAPI。
+

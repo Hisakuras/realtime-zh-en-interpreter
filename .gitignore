@@ -214,3 +214,4 @@ test_zh*.wav
 model_path.txt
 verify_http.py
 memory.jsonl
+models/
